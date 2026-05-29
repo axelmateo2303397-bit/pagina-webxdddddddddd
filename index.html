@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard COBACH 33</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="xbox-main-container">
+        
+        <header class="xbox-header">
+            <nav class="nav-container">
+                <button class="nav-item active" onclick="mostrarSeccion(0)">inicio</button>
+                <button class="nav-item" onclick="mostrarSeccion(1)">social</button>
+                <button class="nav-item" onclick="mostrarSeccion(2)">aplicaciones</button>
+            </nav>
+            
+            <div class="gamercard">
+                <div class="gamercard-text">
+                    <span class="gamertag">Usuario COBACH 33</span>
+                    <span class="gamer-sub">G 2026</span>
+                </div>
+                <div class="avatar-cuadrado-perfil">
+                    <img src="perfil_usuario.png" alt="Perfil" onerror="this.src='https://via.placeholder.com/44/21b23a/ffffff?text=X360'">
+                </div>
+            </div>
+        </header>
+
+        <div class="linea-subrayado-verde"></div>
+
+        <main class="dashboard-content">
+
+            <section id="vista-inicio" class="vista active">
+                <div id="menu-inicio-materias" class="grid-dashboard-fiel">
+                    <div class="columna-botones-cuadrados">
+                        <div class="caja-cuadrada-xbox" onclick="abrirSubseccionInicio('digital')">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-laptop-code"></i>
+                                <span class="titulo-caja">Cultura Digital</span>
+                                <p class="mision-resumen">"Formar estudiantes con una sólida cultura digital..."</p>
+                            </div>
+                        </div>
+                        
+                        <a href="Tecnología (1).pdf" target="_blank" class="caja-cuadrada-xbox enlace-limpio">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-microchip"></i>
+                                <span class="titulo-caja">Tecnología</span>
+                                <p class="mision-resumen">Programa de estudio individualizado y guías.</p>
+                            </div>
+                        </a>
+                        
+                        <div class="caja-cuadrada-xbox" onclick="abrirSubseccionInicio('ingles')">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-language"></i>
+                                <span class="titulo-caja">Inglés</span>
+                                <p class="mision-resumen">"Desarrollar en los estudiantes las competencias..."</p>
+                            </div>
+                        </div>
+
+                        <div class="caja-cuadrada-xbox" onclick="abrirSubseccionInicio('docente')">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-user-tie"></i>
+                                <span class="titulo-caja">Datos del Docente</span>
+                                <p class="mision-resumen">Información profesional del asesor académico.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-central-fiel">
+                        <img src="logo_escuela.png" alt="Logo Escuela" class="logo-plantel-centro" onerror="this.src='https://via.placeholder.com/80/ffffff/1a2636?text=COBACH'">
+                        <h1 class="brand-title">COBACH 33</h1>
+                        <div class="decoracion-iconos-row">
+                            <i class="fas fa-desktop"></i>
+                            <i class="fas fa-code"></i>
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <p class="info-defecto-panel">Selecciona cualquiera de los bloques cuadrados de la izquierda para desplegar la sección completa.</p>
+                    </div>
+                </div>
+
+                <div id="subpantalla-detalle-inicio" class="bazar-arcade-layout" style="display: none;">
+                    <div class="controles-bazar-lateral">
+                        <div class="btn-control-bazar" onclick="regresarAMenuInicio()">
+                            <i class="fas fa-reply"></i>
+                            <span>Atrás</span>
+                        </div>
+                    </div>
+                    <div class="panel-central-fiel display-bloque-contenido">
+                        <div id="contenedor-dinamico-misiones"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="vista-social" class="vista">
+                <div class="grid-social-tres-columnas">
+                    <div class="columna-botones-cuadrados">
+                        <div class="caja-cuadrada-xbox social-bg">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-laptop-code"></i>
+                                <span class="txt-social-comunidad">unete ala comunidad de Taller de Cultura Digital</span>
+                            </div>
+                        </div>
+                        <div class="caja-cuadrada-xbox social-bg">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-microchip"></i>
+                                <span class="txt-social-comunidad">unete ala comunidad de Tecnología</span>
+                            </div>
+                        </div>
+                        <div class="caja-cuadrada-xbox social-bg">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-language"></i>
+                                <span class="txt-social-comunidad">unete ala comunidad de Inglés</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="layout-centro-avatar">
+                        <div class="contenedor-render-imagen">
+                            <img src="avatar.png" alt="Mi Avatar Escolar" class="avatar-render-flotante" onerror="this.src='https://via.placeholder.com/130x200/e3e6e8/333333?text=Avatar'">
+                        </div>
+                        <div class="xbox-live-brand-block">
+                            <div class="row-live-title">
+                                <div class="esfera-verde-live"></div>
+                                <h2>XBOX LIVE</h2>
+                            </div>
+                            <p class="live-slogan">unete alas comunidades de tus materias</p>
+                        </div>
+                    </div>
+
+                    <div class="columna-botones-cuadrados">
+                        <div class="caja-cuadrada-xbox social-bg">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-robot"></i>
+                                <span class="txt-social-comunidad">unete ala comunidad de Robótica</span>
+                            </div>
+                        </div>
+                        <div class="caja-cuadrada-xbox social-bg">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-code"></i>
+                                <span class="txt-social-comunidad">unete ala comunidad de Programación</span>
+                            </div>
+                        </div>
+                        <div class="caja-cuadrada-xbox social-bg">
+                            <div class="caja-contenido-interno">
+                                <i class="fas fa-pager"></i>
+                                <span class="txt-social-comunidad">unete ala comunidad de Diseño de Páginas Web</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="vista-aplicaciones" class="vista">
+                <div id="menu-apps-principal" class="grid-dashboard-fiel">
+                    <div class="columna-botones-cuadrados">
+                        <div class="caja-cuadrada-xbox" onclick="irABibliotecaDeApps()">
+                            <div class="caja-contenido-interno centralizado">
+                                <i class="fas fa-folder-open"></i>
+                                <span class="titulo-caja">Ver mis aplicaciones</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-central-fiel">
+                        <div class="icono-decorativo-apps-box"><i class="fas fa-cubes"></i></div>
+                        <h2 style="color: #21b23a; font-size: 24px; margin-bottom: 10px;">Biblioteca del Desarrollador</h2>
+                        <p style="color: #9cb1c9; max-width: 70%; line-height: 1.4;">Accede al catálogo de simuladores y entornos de desarrollo.</p>
+                    </div>
+                </div>
+
+                <div id="biblioteca-bazar-software" class="bazar-arcade-layout" style="display: none;">
+                    <div class="controles-bazar-lateral">
+                        <div class="btn-control-bazar" onclick="confirmarRegresoAInicio()">
+                            <i class="fas fa-home"></i>
+                            <span>Inicio (Salir)</span>
+                        </div>
+                        <div class="btn-control-bazar" onclick="regresarAMenuApps()">
+                            <i class="fas fa-reply"></i>
+                            <span>Atrás</span>
+                        </div>
+                    </div>
+                    <div id="contenedor-cards-arcade" class="fila-catalogo-arcade"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="guia-modal-xbox" class="modal-overlay-xbox">
+        <div class="cuadro-dialogo-rectangular-fiel">
+            <div class="barra-superior-alerta">
+                <div class="icono-alerta-circulo">X</div>
+                <span>Xbox Live</span>
+            </div>
+            <div class="contenido-alerta-fiel">
+                <div class="zona-texto-alerta">
+                    <p class="texto-alerta-principal">¿Quieres volver a la interfaz de inicio? Se perderá el progreso que no hayas guardado.</p>
+                    <span class="codigo-error-sub">8015190A</span>
+                </div>
+                
+                <div class="opciones-verticales-alerta">
+                    <button class="btn-alerta-fiel-row" onclick="ejecutarSalidaAInicio()">Sí</button>
+                    <button class="btn-alerta-fiel-row" onclick="cancelarSalidaModal()">No</button>
+                </div>
+
+                <div class="guia-botones-footer-modal">
+                    <span class="item-control-guia"><span class="btn-control-icono-a">A</span> Seleccionar</span>
+                    <span class="item-control-guia"><span class="btn-control-icono-b">B</span> Atrás</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="cobach-footer">
+        <div class="footer-columns-container">
+            <div class="foot-col-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <span class="f-bold">COLEGIO DE BACHILLERES DE CHIAPAS</span>
+                    <span class="f-light">Plantel 33 Tuxtla Poniente</span>
+                </div>
+            </div>
+            <div class="foot-col-info">
+                <p>Bulevar Presa Chicoasén No. 950, Col. Las Palmas. Tuxtla Gutiérrez, Chiapas.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

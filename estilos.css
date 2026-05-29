@@ -1,0 +1,393 @@
+/* PARAMETRIZACIÓN CLÁSICA DE LA CONSOLA */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #121518;
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    overflow-x: hidden;
+}
+
+/* MARCO ESTRUCTURAL SATINADO */
+.xbox-main-container {
+    background-color: #e3e6e8;
+    border-radius: 14px;
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.xbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px 5px 10px;
+}
+
+.nav-container {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-item {
+    background: transparent;
+    color: #8b99a6;
+    border: none;
+    padding: 10px 24px;
+    font-size: 24px;
+    cursor: pointer;
+    text-transform: lowercase;
+}
+
+.nav-item.active {
+    color: #1a2229;
+    font-weight: bold;
+}
+
+.linea-subrayado-verde {
+    width: 100%;
+    height: 4px;
+    background-color: #21b23a;
+    margin-bottom: 20px;
+}
+
+/* GAMERCARD */
+.gamercard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 5px 12px;
+}
+
+.gamercard-text {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.gamertag { font-size: 14px; color: #1a2229; font-weight: bold; }
+.gamer-sub { font-size: 11px; color: #6b7782; }
+
+.avatar-cuadrado-perfil {
+    width: 42px;
+    height: 42px;
+    background-color: #21b23a;
+    border: 2px solid #ffffff;
+    overflow: hidden;
+}
+
+.avatar-cuadrado-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ANIMACIONES */
+@keyframes efectoSubidaDashboard {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-content { flex: 1; }
+.vista { display: none; }
+.vista.active { display: block; animation: efectoSubidaDashboard 0.3s ease-out forwards; }
+
+/* DISEÑO DE MATRICES CUADRADAS */
+.grid-dashboard-fiel {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+}
+
+.columna-botones-cuadrados {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+/* CAJAS TOTALMENTE CUADRADAS */
+.caja-cuadrada-xbox {
+    background-color: #21b23a;
+    color: #ffffff;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    cursor: pointer;
+    border: 3px solid transparent;
+    overflow: hidden;
+    transition: transform 0.1s ease;
+}
+
+.caja-cuadrada-xbox:hover {
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(255,255,255,0.6);
+    transform: scale(1.02);
+}
+
+.enlace-limpio { text-decoration: none; display: block; }
+
+.caja-contenido-interno {
+    padding: 15px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+}
+
+.caja-contenido-interno.centralizado {
+    justify-content: center;
+    align-items: center;
+}
+
+.caja-contenido-interno i { font-size: 24px; }
+.titulo-caja { font-size: 14px; font-weight: bold; }
+.mision-resumen { font-size: 11px; color: rgba(255,255,255,0.85); line-height: 1.3; }
+
+/* PANEL CENTRAL DE FONDO */
+.panel-central-fiel {
+    background-color: #1a2636;
+    color: #ffffff;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.panel-central-fiel.display-bloque-contenido {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.logo-plantel-centro { max-height: 80px; margin-bottom: 15px; }
+.brand-title { font-size: 36px; font-weight: bold; }
+.decoracion-iconos-row { display: flex; gap: 12px; color: #21b23a; margin-bottom: 20px; }
+.info-defecto-panel { font-size: 13px; color: #9cb1c9; text-align: center; max-width: 80%; }
+
+/* VISTAS INTERNAS ESTILO SUBMENÚ */
+.bazar-arcade-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 25px;
+}
+
+.controles-bazar-lateral { display: flex; flex-direction: column; gap: 12px; }
+.btn-control-bazar {
+    background-color: #21b23a;
+    color: #ffffff;
+    padding: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+.btn-control-bazar:hover { border-color: #ffffff; }
+
+.sub-dinamica-container h2 { color: #21b23a; font-size: 24px; margin-bottom: 15px; }
+.texto-mision-completa { font-size: 16px; line-height: 1.6; color: #e3e6e8; font-style: italic; }
+
+/* REGLAS SOCIALES */
+.grid-social-tres-columnas {
+    display: grid;
+    grid-template-columns: 220px 1fr 220px;
+    gap: 20px;
+}
+.social-bg { aspect-ratio: 1 / 1; }
+.txt-social-comunidad { font-size: 11px; font-weight: bold; }
+.layout-centro-avatar { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.avatar-render-flotante { max-height: 200px; }
+.xbox-live-brand-block { text-align: center; margin-top: 15px; }
+.row-live-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.esfera-verde-live { width: 12px; height: 12px; background-color: #21b23a; border-radius: 50%; }
+
+/* CATÁLOGO DE APLICACIONES CUADRADAS */
+.icono-decorativo-apps-box { font-size: 48px; color: #21b23a; margin-bottom: 15px; }
+.fila-catalogo-arcade { display: flex; gap: 15px; flex-wrap: wrap; }
+
+.tarjeta-juego-arcade {
+    background-color: #3d4a56;
+    width: 150px;
+    aspect-ratio: 1 / 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    border: 3px solid transparent;
+    position: relative;
+}
+.tarjeta-juego-arcade:hover { border-color: #21b23a; }
+.wrapper-imagen-bazar { background-color: #1a2229; flex: 1; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+.wrapper-imagen-bazar img { width: 100%; height: 100%; object-fit: cover; }
+.badge-bazar-tipo { position: absolute; top: 10px; right: 10px; font-size: 8px; background: #000; color: #fff; padding: 2px 4px; }
+.badge-bazar-tipo.demo-style { background-color: #e67e22; }
+.titulo-app-bazar { color: #ffffff; font-size: 12px; font-weight: bold; text-align: center; }
+
+/* ================= POP-UP DE ALERTA RECTANGULAR COMPACTO (TAMAÑO FIEL) ================= */
+.modal-overlay-xbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 5000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* El cuadro ahora es más angosto y alto para imitar el aspecto real de la foto */
+.cuadro-dialogo-rectangular-fiel {
+    background-color: #d8dee3; /* Gris claro de fondo de menú del sistema */
+    width: 380px;
+    height: 460px;
+    border: 4px solid #1c242c;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-superior-alerta {
+    background-color: #1c242c;
+    color: #ffffff;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icono-alerta-circulo {
+    background-color: #cc3333;
+    color: #ffffff;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.contenido-alerta-fiel {
+    padding: 25px 0 15px 0; /* Quitamos padding de los lados para que las filas crucen completas */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.zona-texto-alerta {
+    padding: 0 25px;
+}
+
+.texto-alerta-principal {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #2b3a4a;
+    margin-bottom: 20px;
+}
+
+.codigo-error-sub {
+    display: block;
+    font-size: 14px;
+    color: #2b3a4a;
+    font-weight: bold;
+}
+
+/* Bloque contenedor de botones pegados */
+.opciones-verticales-alerta {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+/* Fila interactiva que cruza horizontalmente todo el cuadro */
+.btn-alerta-fiel-row {
+    background-color: transparent;
+    color: #334455;
+    border: none;
+    width: 100%;
+    padding: 12px 25px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Efecto focus/hover verde que abarca de extremo a extremo */
+.btn-alerta-fiel-row:hover {
+    background-color: #21b23a;
+    color: #ffffff;
+}
+
+/* Guía inferior de botones de control (A y B) */
+.guia-botones-footer-modal {
+    display: flex;
+    gap: 15px;
+    padding: 10px 25px 0 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.item-control-guia {
+    font-size: 12px;
+    color: #445566;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-control-icono-a {
+    background-color: #21b23a;
+    color: #fff;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.btn-control-icono-b {
+    background-color: #cc3333;
+    color: #fff;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+/* FOOTER */
+.cobach-footer { background-color: #1a2229; padding: 15px 40px; margin-top: auto; }
+.footer-columns-container { display: flex; justify-content: space-between; color: #fff; }
+.f-bold { color: #21b23a; font-size: 12px; font-weight: bold; }
+.f-light { font-size: 11px; opacity: 0.8; }
+.foot-col-info p { font-size: 11px; opacity: 0.7; }
